@@ -29,7 +29,7 @@ HMR1 consists of 13 different components (the 8 GPRs are counted as one). All of
 > so let's say you want to put PC's data onto data bus, then you would use the signal named:
 > PC_DATA_OUT, or if it's active-low than ofc #PC_DATA_OUT same goes for taking data from data bus:
 > PC_DATA_IN and same goes for ADDR(short from ADDRESS) bus. 
-> Kinda self explanateri isn't it?
+> Kinda self explanatory isn't it?
 > There are some special signals so their gonna be explained in chapters that contain them
 
 ## Program Counter
@@ -40,6 +40,26 @@ It holds the address of the next instruction that will be executed, program coun
 * #PC_DATA_OUT
 * #PC_ADDR_OUT
 
-In normal operation when #PC_COUNT_EN is HIGH, pc won't increment nor decrement it will stay in the same position whether clock is ticking nor it's not till #PC_COUNT_EN is LOW.
+In normal operation when #PC_COUNT_EN is HIGH, pc won't increment nor decrement it will stay in the same position whether clock is ticking or it's not till #PC_COUNT_EN is LOW.
 
-#RESET sets value of pc to 0x0000 no metter of the clock and will hold that value as long as the #RESET is low.
+#RESET sets value of pc to 0x0000 no matter of the clock and will hold that value as long as the #RESET is low.
+
+## Heap Pointer
+HP holds the address of the last pushed element. Heap pointer can be operated by those 5 signals:
+* #HP_COUNT_EN
+* HP_COUNT_DIR
+* #HP_DATA_IN
+* #HP_DATA_OUT
+* #HP_ADDR_OUT
+
+To either increment or decrement the pointer, we use #HP_COUNT_EN signal which must be LOW to count. The direction of counting is determined by the HP_COUNT_DIR signal which is U/#D. 
+
+## Stack Pointer
+SP holds the address of the last pushed on Stack element. Stack Pointer can be operated by those 5 signals:
+* #SP_COUNT_EN
+* SP_COUNT_DIR
+* #SP_DATA_IN
+* #SP_DATA_OUT
+* #SP_ADDR_OUT
+
+To either increment or decrement the pointer, we use #SP_COUNT_EN signal which must be LOW to count. The direction of counting is determined by the SP_COUNT_DIR signal which is U/#D. 
