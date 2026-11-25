@@ -2,7 +2,7 @@
 
 **Document Type:** Hardware Architecture Reference  
 **Architecture:** HMR1  
-**Revision:** 0.3  
+**Revision:** 0.5  
 **Author:** Unlstd  
 **Status:** Draft
 
@@ -38,20 +38,20 @@ The Control Unit uses four AT28C64B EEPROM chips to generate control signals. Th
 
 The CPU is composed of the following components:
 
-1. Program Counter (PC)
-2. Heap Pointer (HP)
-3. Stack Pointer (SP)
-4. Memory Address Register (MAR)
-5. Memory Controller (MC)
-6. Interrupt Controller (IC)
-7. Memory Data Register (MDR)
-8. Instruction Register (IR)
-9. Control Unit (CU)
-10. Control Logic (CL)
-11. Arithmetic Logic Unit (ALU)
-12. Flag Register (FR)
-13. General-Purpose Registers (GPR)
-14. External Device Port (EXDP)
+1. [Program Counter (PC)](#42-program-counter-pc)
+2. [Heap Pointer (HP)](#43-heap-pointer-hp)
+3. [Stack Pointer (SP)](#44-stack-pointer-sp)
+4. [Memory Address Register (MAR)](#45-memory-address-register-mar)
+5. [Memory Controller (MC)](#5-memory-controller-mc)
+6. [Interrupt Controller (IC)](#9-interrupt-controller-ic)
+7. [Memory Data Register (MDR)](#46-memory-data-register-mdr)
+8. [Instruction Register (IR)](#8-instruction-register-ir)
+9. [Control Unit (CU)](#11-control-unit-cu)
+10. [Control Logic (CL)](#10-control-logic-cl)
+11. [Arithmetic Logic Unit (ALU)](#6-arithmetic-logic-unit-alu)
+12. [Flag Register (FR)](#7-flag-register-fr)
+13. [General-Purpose Registers (GPR)](#41-general-purpose-registers-gpr)
+14. [External Device Port (EXDP)](#15-external-device-port-exdp)
 
 Some components are physically divided into multiple PCBs to simplify construction and reduce individual board dimensions.
 
@@ -357,7 +357,7 @@ The operation is selected using `ALU_MODE0–2`.
 | `011` | OR |
 | `100` | NOT(A) |
 | `101` | SHR(A) |
-| `110` | SHL(B) |
+| `110` | SHL(A) |
 | `111` | Unspecified / reserved |
 
 The ADD/SUB operation depends on the carry configuration and `ALU_INV_B`.
@@ -1165,5 +1165,7 @@ These details should be documented when their implementation is finalized.
 | 0.1 | Initial CPU architecture documentation. |
 | 0.2 | Previous architecture reference revision. |
 | 0.3 | Expanded documentation covering registers, ALU, memory controller, interrupts, Control Logic, Control Unit, mainboard decoders and reset system. |
+| 0.4 | Skipped for repo synchronization. |
+| 0.5 | Fixed bugs, and added links to each element. |
 
 **End of Document**
